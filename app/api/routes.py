@@ -150,6 +150,7 @@ def _server_sent_events(conversation_id: UUID, events: Iterator[str | Answer]) -
                 yield _event("token", {"text": event})
     # The status code was sent with the first byte, so a failure has to travel as an event.
     except RagError as exc:
+        logger.warning("streaming an answer failed: %s", exc)
         yield _event("error", {"detail": str(exc)})
     except Exception:
         logger.exception("streaming an answer failed")

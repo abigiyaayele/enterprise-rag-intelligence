@@ -1,5 +1,6 @@
 """The FastAPI application. Start it with ``uvicorn app.api.main:app``."""
 
+import logging
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 
@@ -19,6 +20,8 @@ from app.core.errors import (
     UnsupportedFileError,
 )
 from app.core.logging import configure_logging
+
+logger = logging.getLogger(__name__)
 
 _STATUS_CODES: dict[type[RagError], int] = {
     NotFoundError: 404,
@@ -53,10 +56,13 @@ def create_app(services_factory: Callable[[], Services] = _default_services) -> 
 
     @app.exception_handler(RagError)
     def handle_rag_error(_: Request, exc: RagError) -> JSONResponse:
+        status_code = _STATUS_CODES.get(type(exc), 500)
+        if status_code >= 500:
+            logger.warning("request failed: %s", exc)
         content = {"detail": str(exc)}
         if isinstance(exc, DuplicateDocumentError):
             content["existing_id"] = exc.existing_id
-        return JSONResponse(content, status_code=_STATUS_CODES.get(type(exc), 500))
+        return JSONResponse(content, status_code=status_code)
 
     return app
 

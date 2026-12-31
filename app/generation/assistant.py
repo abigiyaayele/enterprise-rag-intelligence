@@ -80,6 +80,7 @@ class Assistant:
         found = self.retriever.retrieve(query, self.top_k, filters)
 
         if not self._is_relevant(found):
+            logger.info("declined, because no passage is related to the question")
             yield NOT_FOUND
             yield Answer(
                 NOT_FOUND, "not_found", [], query, [], usage, time.perf_counter() - started
