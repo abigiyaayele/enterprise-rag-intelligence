@@ -1,5 +1,5 @@
-.PHONY: setup db models api ui samples demo test test-unit test-e2e lint format \
-        reset-index sample-documents
+.PHONY: setup db models api ui samples demo test test-unit test-models test-e2e lint format \
+        evaluate evaluate-search evaluate-benchmark evaluate-answers evaluate-timing reset-index sample-documents
 
 LLM ?= qwen3.5:2b
 
@@ -33,6 +33,9 @@ test:             ## Fast tests: needs `make db`, no model downloads
 test-unit:        ## Tests that need nothing but Python
 	uv run pytest -m "not db and not models and not llm"
 
+test-models:      ## Search quality with the real embedding and reranking models
+	uv run pytest -m "models and not llm"
+
 test-e2e:         ## Everything real: needs `make db models`
 	uv run pytest -m llm
 
@@ -44,6 +47,20 @@ lint:
 format:
 	uv run ruff check --fix .
 	uv run ruff format .
+
+evaluate: evaluate-search evaluate-benchmark evaluate-answers evaluate-timing
+
+evaluate-search:
+	uv run python -m app.evaluation.run search
+
+evaluate-benchmark:
+	uv run python -m app.evaluation.run benchmark
+
+evaluate-answers:
+	uv run python -m app.evaluation.run answers
+
+evaluate-timing:
+	uv run python -m app.evaluation.run timing
 
 reset-index:      ## Delete all documents and conversations
 	uv run python -m scripts.reset_index
