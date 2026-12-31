@@ -31,3 +31,24 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -m "not models and not llm" --cov --cov-report=term-missing
+
+  docker:
+    name: Whole system in Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 900 api ui
+      - run: docker compose exec -T api python -m scripts.load_samples
+      - name: Ask one question and check the answer and its source
+        run: |
+          curl --fail --silent --show-error --max-time 300 localhost:8000/v1/ask \
+            -H 'Content-Type: application/json' \
+            -d '{"question": "What is the hotel limit per night in Nairobi?"}' | tee answer.json
+          python3 - <<'PY'
+          import json
+          answer = json.load(open("answer.json"))
+          assert "145" in answer["answer"], answer
+          assert answer["citations"][0]["filename"] == "travel-and-expense-policy-2025.pdf", answer
+          PY
+      - if: failure()
+        run: docker compose logs --tail 100
