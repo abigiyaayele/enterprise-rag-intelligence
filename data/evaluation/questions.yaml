@@ -1,0 +1,510 @@
+# Evaluation questions, written by hand from the sample documents.
+#
+# facts     what a correct answer must contain. "a|b" accepts either form.
+# evidence  quotes that prove the answer. A passage is relevant when it contains one of them, so
+#           the labels stay valid for every chunk size.
+# split     dev is for choosing settings, test is only for the final report.
+
+- id: fact-01
+  split: dev
+  question: "How many days do I have to submit an expense claim after a trip?"
+  answer: "Within 30 calendar days of the end of the trip."
+  facts: ["30"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "within 30 calendar days of the end of the trip"
+
+- id: fact-02
+  split: test
+  question: "What do I get per kilometre if I use my own car for work?"
+  answer: "0.42 USD per kilometre."
+  facts: ["0.42"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "0.42 USD per kilometre"
+
+- id: fact-03
+  split: dev
+  question: "When may I book premium economy?"
+  answer: "When a single flight segment is eight hours or longer."
+  facts: ["eight|8"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "when a single flight segment is eight hours or longer"
+
+- id: fact-04
+  split: test
+  question: "How big a travel advance can I ask for?"
+  answer: "Up to 70 percent of the estimated trip cost."
+  facts: ["70"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "up to 70 percent of the estimated trip cost"
+
+- id: fact-05
+  split: dev
+  question: "How soon must refrigerated deliveries be moved from the dock?"
+  answer: "Within 20 minutes of the vehicle doors opening."
+  facts: ["20"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "within 20 minutes of the vehicle doors opening"
+
+- id: fact-06
+  split: test
+  question: "How often are the cold room sensors calibrated?"
+  answer: "Every 6 months, by an accredited laboratory."
+  facts: ["6|six"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "calibrated every 6 months"
+
+- id: fact-07
+  split: dev
+  question: "What happens to vaccines that were frozen by mistake?"
+  answer: "They are always destroyed."
+  facts: ["destroy|destroyed"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "Refrigerated vaccines that have been frozen are always destroyed"
+
+- id: fact-08
+  split: test
+  question: "How long does the fuel of the main warehouse generator last?"
+  answer: "36 hours."
+  facts: ["36"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "has fuel for 36 hours"
+
+- id: fact-09
+  split: dev
+  question: "What is the minimum password length?"
+  answer: "14 characters."
+  facts: ["14"]
+  evidence:
+    - document: information-security-policy.docx
+      quote: "Passwords have at least 14 characters"
+
+- id: fact-10
+  split: test
+  question: "Can I use a public AI chatbot with internal documents?"
+  answer: "No. Public AI chat tools may be used with Public information only."
+  facts: ["no|not|only"]
+  evidence:
+    - document: information-security-policy.docx
+      quote: "Public AI chat tools may be used with Public information only"
+
+- id: fact-11
+  split: dev
+  question: "For how long are the nightly backups kept?"
+  answer: "35 days, and one copy per month is kept for 12 months."
+  facts: ["35"]
+  evidence:
+    - document: information-security-policy.docx
+      quote: "Backups are kept for 35 days"
+
+- id: fact-12
+  split: test
+  question: "How long is the probation period?"
+  answer: "60 working days."
+  facts: ["60"]
+  evidence:
+    - document: employee-handbook.docx
+      quote: "probation period of 60 working days"
+
+- id: fact-13
+  split: dev
+  question: "How much paid leave do new fathers get?"
+  answer: "15 working days, within 3 months of the birth."
+  facts: ["15"]
+  evidence:
+    - document: employee-handbook.docx
+      quote: "Fathers and partners receive 15 working days of paid leave"
+
+- id: fact-14
+  split: test
+  question: "By what date must carried-over holiday be used?"
+  answer: "By 31 March."
+  facts: ["31 march|march 31"]
+  evidence:
+    - document: employee-handbook.docx
+      quote: "they must be used by 31 March"
+
+- id: fact-15
+  split: dev
+  question: "How long must a formal tender stay open?"
+  answer: "At least 21 calendar days."
+  facts: ["21"]
+  evidence:
+    - document: procurement-policy.docx
+      quote: "stays open for at least 21 calendar days"
+
+- id: fact-16
+  split: test
+  question: "How do we confirm a supplier's new bank account details?"
+  answer: "By calling the telephone number already on file, never a number given in the request."
+  facts: ["call|calling|telephone|phone"]
+  evidence:
+    - document: procurement-policy.docx
+      quote: "confirmed by calling the telephone number already on file"
+
+- id: fact-17
+  split: dev
+  question: "Within how many days can a customer return an unopened room-temperature product?"
+  answer: "Within 14 calendar days of delivery."
+  facts: ["14"]
+  evidence:
+    - document: product-returns-and-recalls.pdf
+      quote: "within 14 calendar days of delivery"
+
+- id: fact-18
+  split: test
+  question: "What share of units must be accounted for before a recall is closed?"
+  answer: "At least 95 percent."
+  facts: ["95"]
+  evidence:
+    - document: product-returns-and-recalls.pdf
+      quote: "at least 95 percent of the units are accounted for"
+
+- id: fact-19
+  split: dev
+  question: "What is the speed limit for forklifts?"
+  answer: "8 kilometres per hour inside the building."
+  facts: ["8|eight"]
+  evidence:
+    - document: warehouse-safety-guide.txt
+      quote: "speed limit inside the building is 8 kilometres per hour"
+
+- id: fact-20
+  split: test
+  question: "Where do we gather when the building is evacuated?"
+  answer: "At the car park beside the north gate."
+  facts: ["north gate"]
+  evidence:
+    - document: warehouse-safety-guide.txt
+      quote: "the car park beside the north gate"
+
+- id: fact-21
+  split: dev
+  question: "Should I switch off a computer that may be infected?"
+  answer: "No. Disconnect it from the network but leave it switched on."
+  facts: ["on|not|no"]
+  evidence:
+    - document: incident-response-runbook.md
+      quote: "leave it switched on so that evidence in memory is kept"
+
+- id: fact-22
+  split: test
+  question: "How quickly should the order system be recovered after an outage?"
+  answer: "The target recovery time is 4 hours."
+  facts: ["4|four"]
+  evidence:
+    - document: incident-response-runbook.md
+      quote: "target recovery time for the order system is 4 hours"
+
+- id: fact-23
+  split: dev
+  question: "How much does an emergency delivery cost?"
+  answer: "80 USD. It is free for Gold customers and life-saving medicine."
+  facts: ["80"]
+  evidence:
+    - document: customer-service-levels.md
+      quote: "It costs 80 USD"
+
+- id: fact-24
+  split: test
+  question: "Which weekday is everyone expected to be in the office?"
+  answer: "Tuesday."
+  facts: ["tuesday"]
+  evidence:
+    - document: remote-work-guideline.md
+      quote: "Tuesday is a shared office day for every team"
+
+- id: table-01
+  split: dev
+  question: "What is the hotel limit per night in Nairobi?"
+  answer: "145 USD."
+  facts: ["145"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "Nairobi, Addis Ababa, Kigali 145"
+
+- id: table-02
+  split: test
+  question: "Who has to approve a purchase of 30,000 USD?"
+  answer: "The Head of Finance, with 3 quotes."
+  facts: ["head of finance"]
+  evidence:
+    - document: procurement-policy.docx
+      quote: "Order value (USD): 10,001 to 50,000; Quotes needed: 3; Approver: Head of Finance"
+
+- id: table-03
+  split: dev
+  question: "What temperature range applies to insulin?"
+  answer: "2 to 8 °C."
+  facts: ["2", "8"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "Refrigerated 2 to 8 °C Insulin"
+
+- id: table-04
+  split: test
+  question: "How fast must customers be contacted in a Class II recall?"
+  answer: "Within 72 hours."
+  facts: ["72"]
+  evidence:
+    - document: product-returns-and-recalls.pdf
+      quote: "Class II Could cause temporary harm 72 hours"
+
+- id: table-05
+  split: dev
+  question: "How often are updates sent during a SEV2 incident?"
+  answer: "Every 2 hours."
+  facts: ["2|two"]
+  evidence:
+    - document: incident-response-runbook.md
+      quote: "First response: 1 hour; Status updates: Every 2 hours"
+
+- id: table-06
+  split: test
+  question: "What is the daily order cut-off time for a Silver customer?"
+  answer: "15:00."
+  facts: ["15:00|3 pm|3:00 pm"]
+  evidence:
+    - document: customer-service-levels.md
+      quote: "Standard delivery: 2 working days; Order cut-off: 15:00"
+
+- id: multi-01
+  split: dev
+  question: "How long are cold chain temperature records kept, and how long are destruction certificates kept?"
+  answer: "Both are kept for 7 years."
+  facts: ["7|seven"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "Temperature records and excursion reports are kept for 7 years"
+    - document: product-returns-and-recalls.pdf
+      quote: "the destruction certificate is filed for 7 years"
+
+- id: multi-02
+  split: test
+  question: "Which phone extension do I call for a suspected data breach, and which one for an unknown chemical spill?"
+  answer: "4400 for a suspected breach and 4911 for an unknown spill."
+  facts: ["4400", "4911"]
+  evidence:
+    - document: incident-response-runbook.md
+      quote: "Call the service desk on extension 4400"
+    - document: warehouse-safety-guide.txt
+      quote: "call the safety officer on extension 4911"
+
+- id: multi-03
+  split: dev
+  question: "How often are warehouse racks checked by an outside engineer, and how often are access rights reviewed?"
+  answer: "Racks once a year, access rights every 6 months."
+  facts: ["year|yearly|annually", "6|six"]
+  evidence:
+    - document: warehouse-safety-guide.txt
+      quote: "once a year by an outside engineer"
+    - document: information-security-policy.docx
+      quote: "System owners review all access rights every 6 months"
+
+- id: multi-04
+  split: test
+  question: "What is the gift limit for employees, and what is the limit for a client meal per person?"
+  answer: "Gifts up to 25 USD, client meals up to 60 USD per person."
+  facts: ["25", "60"]
+  evidence:
+    - document: procurement-policy.docx
+      quote: "accept gifts worth up to 25 USD"
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "up to 60 USD per person"
+
+- id: version-01
+  split: dev
+  question: "What was the daily limit for meals on international trips under the 2023 travel policy?"
+  answer: "45 USD per day, against receipts."
+  facts: ["45"]
+  evidence:
+    - document: travel-and-expense-policy-2023.pdf
+      quote: "up to 45 USD per day for international trips"
+  include_superseded: true
+
+- id: version-02
+  split: test
+  question: "In the old 2023 policy, how long did employees have to submit a claim?"
+  answer: "60 calendar days."
+  facts: ["60"]
+  evidence:
+    - document: travel-and-expense-policy-2023.pdf
+      quote: "within 60 calendar days of the end of the trip"
+  include_superseded: true
+
+- id: version-03
+  split: dev
+  question: "What is the current daily allowance for international trips?"
+  answer: "55 USD."
+  facts: ["55"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "55 USD for international trips"
+
+- id: version-04
+  split: test
+  question: "Is business class allowed on a seven-hour flight?"
+  answer: "No. It is reimbursed only on written medical grounds."
+  facts: ["no|not"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "Business class is not reimbursed except on written medical grounds"
+
+- id: followup-01
+  split: dev
+  question: "And in London?"
+  answer: "210 USD."
+  facts: ["210"]
+  evidence:
+    - document: travel-and-expense-policy-2025.pdf
+      quote: "Geneva, London, Dubai 210"
+  history:
+    - {role: user, content: "What is the hotel limit per night in Nairobi?"}
+    - {role: assistant, content: "The nightly hotel limit in Nairobi is 145 USD [1]."}
+
+- id: followup-02
+  split: test
+  question: "Can it be extended?"
+  answer: "Yes, once, by up to 30 working days."
+  facts: ["30"]
+  evidence:
+    - document: employee-handbook.docx
+      quote: "by up to 30 working days"
+  history:
+    - {role: user, content: "How long is the probation period?"}
+    - {role: assistant, content: "The probation period is 60 working days [1]."}
+
+- id: followup-03
+  split: dev
+  question: "What about the regional depots?"
+  answer: "They have battery support for 4 hours only."
+  facts: ["4|four"]
+  evidence:
+    - document: cold-chain-handling-sop.pdf
+      quote: "battery support for 4 hours only"
+  history:
+    - {role: user, content: "How long can the main warehouse run during a power failure?"}
+    - {role: assistant, content: "The main warehouse generator has fuel for 36 hours [1]."}
+
+- id: followup-04
+  split: test
+  question: "How much is it on Sundays?"
+  answer: "2 times the normal rate."
+  facts: ["2|two|double|twice"]
+  evidence:
+    - document: employee-handbook.docx
+      quote: "2 times the normal rate on Sundays"
+  history:
+    - {role: user, content: "How is overtime paid on working days?"}
+    - {role: assistant, content: "Overtime on working days is paid at 1.5 times the normal rate [1]."}
+
+- id: followup-05
+  split: dev
+  question: "And for Class I?"
+  answer: "Within 24 hours."
+  facts: ["24"]
+  evidence:
+    - document: product-returns-and-recalls.pdf
+      quote: "Class I Could cause death or serious harm 24 hours"
+  history:
+    - {role: user, content: "How fast must customers be contacted in a Class II recall?"}
+    - {role: assistant, content: "Customers must be contacted within 72 hours in a Class II recall [1]."}
+
+- id: followup-06
+  split: test
+  question: "Who has to approve that?"
+  answer: "The manager, Human Resources and the Information Security Officer."
+  facts: ["human resources", "security officer"]
+  evidence:
+    - document: remote-work-guideline.md
+      quote: "It needs approval from the manager, Human Resources and the Information Security Officer"
+  history:
+    - {role: user, content: "Can I work from another country for a few weeks?"}
+    - {role: assistant, content: "Yes, working from another country is limited to 20 working days in a calendar year [1]."}
+
+- id: unanswerable-01
+  split: dev
+  question: "What is the company's dental insurance coverage?"
+  answer: "Not in the documents."
+
+- id: unanswerable-02
+  split: test
+  question: "What is the hotel limit for trips to the Moon?"
+  answer: "Not in the documents."
+
+- id: unanswerable-03
+  split: dev
+  question: "Who is the current Chief Executive of Halcyon?"
+  answer: "Not in the documents."
+
+- id: unanswerable-04
+  split: test
+  question: "How many employees work at Halcyon Medical Supply?"
+  answer: "Not in the documents."
+
+- id: unanswerable-05
+  split: dev
+  question: "What is the price of a box of insulin?"
+  answer: "Not in the documents."
+
+- id: unanswerable-06
+  split: test
+  question: "How many weeks of paid sabbatical can I take after ten years?"
+  answer: "Not in the documents."
+
+- id: unanswerable-07
+  split: dev
+  question: "What was Halcyon's revenue last year?"
+  answer: "Not in the documents."
+
+- id: unanswerable-08
+  split: test
+  question: "What is the Wi-Fi password in the main warehouse?"
+  answer: "Not in the documents."
+
+- id: unanswerable-09
+  split: dev
+  question: "What is the maximum speed of delivery vehicles on the motorway?"
+  answer: "Not in the documents."
+
+- id: unanswerable-10
+  split: test
+  question: "Which laptop model does the company give to new employees?"
+  answer: "Not in the documents."
+
+- id: unanswerable-11
+  split: dev
+  question: "How do I bake sourdough bread?"
+  answer: "Not in the documents."
+
+- id: unanswerable-12
+  split: test
+  question: "What is the capital of Australia?"
+  answer: "Not in the documents."
+
+- id: unanswerable-13
+  split: dev
+  question: "What is the pension contribution rate?"
+  answer: "Not in the documents."
+
+- id: unanswerable-14
+  split: test
+  question: "Does the company provide free lunch in the canteen?"
+  answer: "Not in the documents."
+
+- id: unanswerable-15
+  split: dev
+  question: "What is the temperature range for storing blood plasma?"
+  answer: "Not in the documents."
+
+- id: unanswerable-16
+  split: test
+  question: "Which courier company delivers to regional depots?"
+  answer: "Not in the documents."
