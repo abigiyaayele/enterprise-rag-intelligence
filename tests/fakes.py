@@ -1,11 +1,14 @@
 """Small, predictable stand-ins for the three models."""
 
 import re
+from collections.abc import Iterator
 from dataclasses import replace
 from zlib import crc32
 
 import numpy as np
 
+from app.core.errors import LanguageModelError
+from app.generation.llm import Message, Usage
 from app.retrieval.types import RetrievedChunk
 
 _STOPWORDS = set("a an and are for from how i in is it me my of on the to what who with".split())  # noqa: SIM905
@@ -42,3 +45,25 @@ class OverlapReranker:
             for c in chunks
         ]
         return sorted(scored, key=lambda chunk: -chunk.score)
+
+
+class ScriptedModel:
+    """Replies with prepared texts, in order, and records what it was asked."""
+
+    def __init__(self, *replies: str | Exception) -> None:
+        self.replies = list(replies)
+        self.requests: list[list[Message]] = []
+
+    def stream(self, messages: list[Message], max_tokens: int) -> Iterator[str | Usage]:
+        self.requests.append(messages)
+        reply = self.replies.pop(0) if self.replies else "It is stated in the source [1]."
+        if isinstance(reply, Exception):
+            raise reply
+        yield from re.findall(r"\S+\s*", reply)
+        yield Usage(100, len(reply.split()))
+
+    def is_available(self) -> bool:
+        return True
+
+
+UNREACHABLE = LanguageModelError("The language model server cannot be reached.")
