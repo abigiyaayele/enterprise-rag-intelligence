@@ -62,7 +62,7 @@ def documents_panel(client: RagClient, documents: list[dict[str, Any]]) -> None:
             "Add files", type=["pdf", "docx", "md", "txt"], accept_multiple_files=True
         )
         department = st.text_input("Department (optional)")
-        if st.form_submit_button("Upload") and files:
+        if st.form_submit_button("Add to documents") and files:
             for file in files:
                 try:
                     with st.spinner(f"Indexing {file.name}"):
@@ -82,11 +82,11 @@ def documents_panel(client: RagClient, documents: list[dict[str, Any]]) -> None:
             details.append("old version")
         text.markdown(f"**{safe_markdown(document['title'])}**")
         text.caption(" · ".join(filter(None, details)))
-        if button.button(
-            "", icon=":material/delete:", key=document["id"], help="Delete this document"
-        ):
-            client.delete(document["id"])
-            st.rerun()
+        with button.popover("", icon=":material/delete:", help="Delete this document"):
+            st.write("Delete this document and everything indexed from it?")
+            if st.button("Delete", key=document["id"]):
+                client.delete(document["id"])
+                st.rerun()
 
 
 def filters_panel(documents: list[dict[str, Any]]) -> dict[str, Any]:

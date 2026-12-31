@@ -1,0 +1,9 @@
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+# Keep this equal to RAG_MAX_UPLOAD_MB, which the API enforces.
+maxUploadSize = 20

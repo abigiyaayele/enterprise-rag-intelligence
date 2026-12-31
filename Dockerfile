@@ -8,11 +8,12 @@ RUN useradd --create-home --uid 1000 app
 # The chat page only talks to the API, so its image leaves out the model libraries.
 FROM base AS ui
 RUN uv sync --frozen --only-group frontend --no-cache
+COPY .streamlit ./.streamlit
 COPY frontend ./frontend
 USER app
 EXPOSE 8501
 CMD ["streamlit", "run", "frontend/app.py", "--server.address=0.0.0.0", \
-     "--server.headless=true", "--browser.gatherUsageStats=false"]
+     "--server.headless=true"]
 
 FROM base AS api
 RUN uv sync --frozen --no-dev --no-cache
