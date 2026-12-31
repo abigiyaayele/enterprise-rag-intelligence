@@ -1,0 +1,8 @@
+{
+ "questions": 22,
+ "seconds_p50": 7.472863685999982,
+ "seconds_p95": 10.843876312999782,
+ "follow_ups": 6,
+ "correct_without_rewriting": 4,
+ "machine": "x86_64, Python 3.12.3, CPU only"
+}
