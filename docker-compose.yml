@@ -1,0 +1,71 @@
+# Ports are open on this computer only. Set RAG_API_KEY before you change that.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rag}
+      POSTGRES_DB: rag
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rag", "-h", "127.0.0.1"]
+      interval: 3s
+      retries: 20
+
+  ollama:
+    image: ollama/ollama:0.40.26
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  # Downloads the language model once, then stops.
+  ollama-model:
+    image: ollama/ollama:0.40.26
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${RAG_LLM_MODEL:-qwen3.5:2b}"]
+    depends_on:
+      ollama: { condition: service_healthy }
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      RAG_DATABASE_URL: postgresql://rag:${POSTGRES_PASSWORD:-rag}@db:5432/rag
+      RAG_LLM_BASE_URL: ${RAG_LLM_BASE_URL:-http://ollama:11434/v1}
+      RAG_LLM_API_KEY: ${RAG_LLM_API_KEY:-not-needed-for-local-models}
+      RAG_LLM_MODEL: ${RAG_LLM_MODEL:-qwen3.5:2b}
+      RAG_LLM_REASONING_EFFORT: ${RAG_LLM_REASONING_EFFORT-none}
+      RAG_API_KEY: ${RAG_API_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["huggingface:/home/app/.cache/huggingface"]
+    depends_on:
+      db: { condition: service_healthy }
+      ollama-model: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      # The first start downloads the embedding and reranking models.
+      start_period: 180s
+      retries: 10
+
+  ui:
+    build: { context: ., target: ui }
+    environment:
+      RAG_API_URL: http://api:8000
+      RAG_API_KEY: ${RAG_API_KEY:-}
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  database:
+  ollama:
+  huggingface:

@@ -1,9 +1,14 @@
 import os
+from collections.abc import Iterator
 
 import pytest
+from fastapi.testclient import TestClient
 
+from app.api.main import create_app
+from app.api.services import Services, build_services
 from app.core.config import Settings
 from app.storage.database import drop_schema, open_pool, sibling_database
+from tests.fakes import OverlapReranker, ScriptedModel, WordEmbedder
 
 POLICY = b"""# Travel Policy
 
@@ -63,3 +68,21 @@ def empty_database(test_database_url: str) -> str:
     drop_schema(pool)
     pool.close()
     return test_database_url
+
+
+@pytest.fixture
+def model() -> ScriptedModel:
+    return ScriptedModel()
+
+
+@pytest.fixture
+def services(empty_database: str, settings: Settings, model: ScriptedModel) -> Iterator[Services]:
+    services = build_services(settings, WordEmbedder(), OverlapReranker(), model)
+    yield services
+    services.pool.close()
+
+
+@pytest.fixture
+def client(services: Services) -> Iterator[TestClient]:
+    with TestClient(create_app(lambda: services)) as client:
+        yield client
